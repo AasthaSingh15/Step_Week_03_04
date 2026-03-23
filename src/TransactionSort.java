@@ -1,4 +1,7 @@
 import java.util.*;
+/*
+ PROBLEM 1
+*/
 
 class Transaction {
     String id;
@@ -16,9 +19,7 @@ class Transaction {
     }
 }
 
-public class TransactionSort {
-
-    // Bubble Sort (by fee)
+class Problem1 {
     static void bubbleSort(List<Transaction> list) {
         int n = list.size();
         boolean swapped;
@@ -33,11 +34,9 @@ public class TransactionSort {
                 }
             }
 
-            if (!swapped) break; // early termination
+            if (!swapped) break;
         }
     }
-
-    // Insertion Sort (fee + timestamp)
     static void insertionSort(List<Transaction> list) {
         for (int i = 1; i < list.size(); i++) {
             Transaction key = list.get(i);
@@ -54,13 +53,64 @@ public class TransactionSort {
             list.set(j + 1, key);
         }
     }
-
-    // High fee detection
     static void findOutliers(List<Transaction> list) {
+        boolean found = false;
         for (Transaction t : list) {
             if (t.fee > 50) {
                 System.out.println("Outlier: " + t);
+                found = true;
             }
         }
+        if (!found) {
+            System.out.println("No high-fee outliers");
+        }
+    }
+    static void run() {
+        System.out.println("\n=== Problem 1 Execution ===");
+
+        List<Transaction> transactions = new ArrayList<>();
+
+        transactions.add(new Transaction("id1", 10.5, "10:00"));
+        transactions.add(new Transaction("id2", 25.0, "09:30"));
+        transactions.add(new Transaction("id3", 5.0, "10:15"));
+
+        System.out.println("Original Transactions:");
+        System.out.println(transactions);
+
+        List<Transaction> bubbleList = new ArrayList<>(transactions);
+        bubbleSort(bubbleList);
+        System.out.println("\nBubble Sort (by fee): " + bubbleList);
+
+        List<Transaction> insertionList = new ArrayList<>(transactions);
+        insertionSort(insertionList);
+        System.out.println("\nInsertion Sort (fee + timestamp): " + insertionList);
+
+        System.out.println("\nHigh-fee Outliers (>50):");
+        findOutliers(transactions);
+    }
+}
+
+
+/*
+ PROBLEM 2
+*/
+
+class Problem2 {
+
+    static void run() {
+        System.out.println("\n=== Problem 2 Execution ===");
+
+        List<Integer> numbers = Arrays.asList(5, 2, 9, 1);
+
+        Collections.sort(numbers);
+
+        System.out.println("Sorted Numbers: " + numbers);
+    }
+}
+
+public class TransactionSort {
+    public static void main(String[] args) {
+        Problem1.run();
+        Problem2.run();
     }
 }
